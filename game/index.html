@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shuffling Rooms — every wrong click shuffles two objects: 10 painted rooms, 9 ways to lie, 540 seeded puzzles</title>
+<meta name="description" content="A spot-the-difference game with a twist: every wrong click shuffles two objects in both pictures. 10 painted rooms, 9 kinds of lies, 540 seeded campaign puzzles plus endless mode.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="game-title">THE SHUFFLING ROOMS</div>
+      <div id="game-rule">Every wrong click shuffles two objects &mdash; 10 painted rooms, 9 ways to lie, 540 seeded puzzles</div>
+    </div>
+    <div id="room-head">
+      <div id="room-name">Caf&eacute; Lumen</div>
+      <div id="room-sub">Room 1 of 10 &middot; Puzzle 1 of 6</div>
+    </div>
+  </header>
+
+  <nav id="room-map" aria-label="Campaign rooms"></nav>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-cell" id="hud-found">
+      <span class="hud-label">FOUND</span>
+      <span class="hud-value" id="found-count">0/7</span>
+      <span id="found-pips"></span>
+    </div>
+    <div class="hud-cell" id="hud-left">
+      <span class="hud-label">STILL HIDING</span>
+      <span class="hud-value big" id="left-count">7 LEFT</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">TIME</span>
+      <span class="hud-value" id="timer">3:00</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">SCORE</span>
+      <span class="hud-value" id="score">0</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">STREAK</span>
+      <span class="hud-value" id="streak">&times;1</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">HINTS</span>
+      <span class="hud-value" id="hints">3</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">SHUFFLES</span>
+      <span class="hud-value" id="mistakes">0</span>
+    </div>
+  </section>
+
+  <div id="banner" role="status">Find every difference. Click either picture &mdash; but a wrong click shuffles two objects in both!</div>
+
+  <main id="stage">
+    <figure class="picture-wrap">
+      <figcaption><span class="pic-tag original">ORIGINAL</span><span class="pic-note">the room as it was</span></figcaption>
+      <canvas id="pic-left" width="1120" height="840" tabindex="0" aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">
+      <div id="versus-arrow">&#8646;</div>
+      <div id="versus-left">7</div>
+      <div id="versus-word">to find</div>
+    </div>
+    <figure class="picture-wrap">
+      <figcaption><span class="pic-tag changed">CHANGED</span><span class="pic-note">the room as it lies</span></figcaption>
+      <canvas id="pic-right" width="1120" height="840" tabindex="0" aria-label="Changed picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars">&#9733;&#9733;&#9733;</div>
+        <h2 id="overlay-title">Room solved!</h2>
+        <p id="overlay-body"></p>
+        <div id="overlay-buttons">
+          <button id="btn-overlay-next" type="button">Next puzzle &#9654;</button>
+          <button id="btn-overlay-replay" type="button">Replay</button>
+        </div>
+        <p id="overlay-auto"></p>
+      </div>
+    </div>
+  </main>
+
+  <section id="controls">
+    <button id="btn-hint" type="button" title="Pulse one hiding difference (H)">&#128161; Hint <span id="hint-cost">-150</span></button>
+    <button id="btn-zoom" type="button" title="Magnifying lens follows the mouse (Z)">&#128269; Zoom lens</button>
+    <button id="btn-pause" type="button" title="Pause (P)">&#10073;&#10073; Pause</button>
+    <button id="btn-restart" type="button" title="Restart this puzzle (R)">&#8635; Restart</button>
+    <button id="btn-endless" type="button" title="Endless seeded rooms, 10 differences">Endless mode</button>
+    <button id="btn-mute" type="button" title="Sound on/off (M)">&#128266; Sound</button>
+    <span id="best-score"></span>
+  </section>
+
+  <footer id="help">
+    <span><b>Click</b> either picture to mark a difference</span>
+    <span><b>Arrows + Enter</b> keyboard reticle</span>
+    <span><b>H</b> hint</span><span><b>Z</b> zoom</span><span><b>P</b> pause</span>
+    <span><b>R</b> restart</span><span><b>N</b> next</span><span><b>1&ndash;0</b> jump room</span><span><b>M</b> mute</span>
+    <span class="warn">Wrong click = two objects swap places in BOTH pictures, -5s, streak lost.</span>
+  </footer>
+</div>
+<script src="scenes.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
